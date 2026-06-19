@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — No trobat · creu.cat</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#080706">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080706;
+      --text: #e8e4dc;
+      --text-mid: #9a9590;
+      --text-dim: #3e3b38;
+      --line: #181614;
+      --accent: #6a6660;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 120% 100% at 50% 50%,
+          #141110 0%,
+          #0a0908 40%,
+          #040303 100%
+        );
+      color: var(--text);
+      font-family: 'Newsreader', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='250'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/></filter><rect width='250' height='250' filter='url(%23n)'/></svg>");
+      background-repeat: repeat;
+      background-size: 250px 250px;
+    }
+
+    .cross {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cross::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .cross::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--line);
+      transform: translateY(-50%);
+    }
+
+    .dot {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 3px;
+      background: var(--text-dim);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .entry {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .headword {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .phonetic {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      padding-top: 0.2em;
+    }
+
+    .definition {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .pos {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .def-text {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--text-mid);
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+
+    .def-text strong {
+      font-style: normal;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .link-row {
+      margin-top: 2.5rem;
+    }
+
+    .link-row a {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-decoration: none;
+      text-transform: lowercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.25s ease;
+    }
+
+    .link-row a::before {
+      content: '→';
+      font-style: normal;
+      letter-spacing: 0;
+    }
+
+    .link-row a:hover {
+      color: var(--text);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main {
+        animation: arrive 1.8s ease forwards;
+        opacity: 0;
+      }
+
+      @keyframes arrive {
+        0%   { opacity: 0; transform: translateY(8px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 2.5rem 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cross" aria-hidden="true"></div>
+  <div class="dot" aria-hidden="true"></div>
+
+  <main>
+    <p class="label">creu.cat · 404</p>
+
+    <div class="entry">
+      <h1 class="headword" lang="ca">no trobat</h1>
+      <span class="phonetic" aria-label="pronunciació">/nɔ tɾuˈbat/</span>
+    </div>
+
+    <div class="definition">
+      <p class="pos">adjectiu</p>
+      <p class="def-text" lang="ca">
+        Que no existeix en aquest servidor.<br>
+        La pàgina que cerques <strong>no és aquí</strong>.
+      </p>
+    </div>
+
+    <div class="link-row">
+      <a href="/">creu.cat</a>
+    </div>
+  </main>
+
+</body>
+</html>
